@@ -1,4 +1,4 @@
-import fotoTricia from "../../assets/img/tricia animada.png";
+import fotoSite from "../../assets/img/hacker-operando-uma-ilustracao-do-icone-dos-desenhos-animados-laptop-conceito-de-icone-de-tecnologia-isolado-estilo-flat-cartoon_138676-2387 - Editado.png";
 
 function Home() {
   return (
@@ -27,7 +27,7 @@ function Home() {
 
           <div className="flex justify-center mt-6">
             <img
-              src={fotoTricia}
+              src={fotoSite}
               alt="Imagem Página Home"
               className='w-66 h-66  rounded-full object-cover shadow-[0_0_18px_rgba(0,255,127,0.4)]'
             />
