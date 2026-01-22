@@ -11,11 +11,8 @@ function FormPostagem() {
     const navigate = useNavigate();
 
     const [isLoading, setIsLoading] = useState<boolean>(false)
-
     const [temas, setTemas] = useState<Tema[]>([])
-
-    const [tema, setTema] = useState<Tema>({ id: 0, descricao: '', })
-    
+    const [tema, setTema] = useState<Tema>({ id: 0, descricao: '' })
     const [postagem, setPostagem] = useState<Postagem>({} as Postagem)
 
     const { usuario, handleLogout } = useContext(AuthContext)
@@ -68,7 +65,6 @@ function FormPostagem() {
 
     useEffect(() => {
         buscarTemas()
-
         if (id !== undefined) {
             buscarPostagemPorId(id)
         }
@@ -101,13 +97,9 @@ function FormPostagem() {
         if (id !== undefined) {
             try {
                 await atualizar(`/postagens`, postagem, setPostagem, {
-                    headers: {
-                        Authorization: token,
-                    },
+                    headers: { Authorization: token },
                 });
-
                 alert('Postagem atualizada com sucesso')
-
             } catch (error: any) {
                 if (error.toString().includes('401')) {
                     handleLogout()
@@ -115,17 +107,12 @@ function FormPostagem() {
                     alert('Erro ao atualizar a Postagem')
                 }
             }
-
         } else {
             try {
                 await cadastrar(`/postagens`, postagem, setPostagem, {
-                    headers: {
-                        Authorization: token,
-                    },
+                    headers: { Authorization: token },
                 })
-
                 alert('Postagem cadastrada com sucesso');
-
             } catch (error: any) {
                 if (error.toString().includes('401')) {
                     handleLogout()
@@ -141,69 +128,101 @@ function FormPostagem() {
 
     const carregandoTema = tema.descricao === '';
 
-
     return (
         <div className="container flex flex-col mx-auto items-center">
-            <h1 className="text-4xl text-center my-8">
-                 {id !== undefined ? 'Editar Postagem' : 'Cadastrar Postagem'}
+
+            <h1 className="text-4xl text-center my-8 font-semibold text-teal-400">
+                {id !== undefined ? 'Editar Postagem' : 'Cadastrar Postagem'}
             </h1>
 
-            <form className="flex flex-col w-1/2 gap-4"
-                onSubmit={gerarNovaPostagem}>
+            <form
+                className="
+                    flex flex-col w-1/2 gap-5
+                    bg-slate-900 border border-slate-700
+                    rounded-xl p-6 shadow-md
+                "
+                onSubmit={gerarNovaPostagem}
+            >
+
                 <div className="flex flex-col gap-2">
-                    <label htmlFor="titulo">Título da Postagem</label>
+                    <label className="text-sm font-medium text-slate-300">
+                        Título da Postagem
+                    </label>
                     <input
                         type="text"
-                        placeholder="Titulo"
+                        placeholder="Título"
                         name="titulo"
                         required
-                        className="border-2 border-slate-700 rounded p-2"
+                        className="
+                            bg-slate-950 border border-slate-700
+                            rounded-md p-2 text-slate-200
+                            focus:outline-none focus:border-teal-500
+                        "
                         value={postagem.titulo}
-                        onChange={(e: ChangeEvent<HTMLInputElement>) => atualizarEstado(e)}
+                        onChange={atualizarEstado}
                     />
                 </div>
+
                 <div className="flex flex-col gap-2">
-                    <label htmlFor="titulo">Texto da Postagem</label>
+                    <label className="text-sm font-medium text-slate-300">
+                        Texto da Postagem
+                    </label>
                     <input
                         type="text"
                         placeholder="Texto"
                         name="texto"
                         required
-                        className="border-2 border-slate-700 rounded p-2"
-                         value={postagem.texto}
-                        onChange={(e: ChangeEvent<HTMLInputElement>) => atualizarEstado(e)}
+                        className="
+                            bg-slate-950 border border-slate-700
+                            rounded-md p-2 text-slate-200
+                            focus:outline-none focus:border-teal-500
+                        "
+                        value={postagem.texto}
+                        onChange={atualizarEstado}
                     />
                 </div>
+
                 <div className="flex flex-col gap-2">
-                    <p>Tema da Postagem</p>
-                    <select name="tema" id="tema" className='border p-2 border-slate-800 rounded' 
+                    <label className="text-sm font-medium text-slate-300">
+                        Tema da Postagem
+                    </label>
+                    <select
+                        className="
+                            bg-slate-950 border border-slate-700
+                            rounded-md p-2 text-slate-200
+                            focus:outline-none focus:border-teal-500
+                        "
                         onChange={(e) => buscarTemaPorId(e.currentTarget.value)}
                     >
-                        <option value="" selected disabled>Selecione um Tema</option>
-                        
-                        {temas.map((tema) => (
-                            <>
-                                <option value={tema.id} >{tema.descricao}</option>
-                            </>
-                        ))}
+                        <option value="" disabled selected>
+                            Selecione um Tema
+                        </option>
 
+                        {temas.map((tema) => (
+                            <option key={tema.id} value={tema.id}>
+                                {tema.descricao}
+                            </option>
+                        ))}
                     </select>
                 </div>
-                <button 
-                    type='submit' 
-                    className='rounded disabled:bg-slate-200 bg-indigo-400 hover:bg-indigo-800
-                               text-white font-bold w-1/2 mx-auto py-2 flex justify-center'
-                               disabled={carregandoTema}
-                >
-                    { isLoading ? 
-                            <ClipLoader 
-                                color="#ffffff" 
-                                size={24}
-                            /> : 
-                           <span>{id === undefined ? 'Cadastrar' : 'Atualizar'}</span>
-                    }
 
+                <button
+                    type="submit"
+                    className="
+                        w-1/2 mx-auto py-2 rounded-md
+                        bg-teal-500 text-slate-900 font-semibold
+                        hover:bg-teal-400 transition-colors
+                        disabled:bg-slate-700 disabled:text-slate-400
+                        flex justify-center
+                    "
+                    disabled={carregandoTema}
+                >
+                    {isLoading
+                        ? <ClipLoader color="#0f172a" size={22} />
+                        : <span>{id === undefined ? 'Cadastrar' : 'Atualizar'}</span>
+                    }
                 </button>
+
             </form>
         </div>
     );

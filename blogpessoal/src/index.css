@@ -1,1 +1,12 @@
 @import "tailwindcss";
+
+/* Corrige autofill do Chrome (inputs ficarem brancos) */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px #020617 inset !important; /* slate-950 */
+  -webkit-text-fill-color: #e5e7eb !important; /* slate-200 */
+  caret-color: #e5e7eb;
+  transition: background-color 9999s ease-in-out 0s;
+}

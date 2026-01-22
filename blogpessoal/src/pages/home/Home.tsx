@@ -1,11 +1,11 @@
-import fotoSite from "../../assets/img/hacker-operando-uma-ilustracao-do-icone-dos-desenhos-animados-laptop-conceito-de-icone-de-tecnologia-isolado-estilo-flat-cartoon_138676-2387 - Editado.png";
+import fotoHome from "../../assets/img/blogging-ilustracao-conceito_114360-851 - Editado.png";
 import ListaPostagens from "../../components/postagem/listapostagens/ListaPostagens"
 import ModalPostagem from "../../components/postagem/modalpostagem/ModalPostagem"
 
 function Home() {
   return (
     <>
-      <div className="bg-linear-to-b from-[#000000] via-[#022c22] to-[#000000]
+      <div className="bg-slate-950
  flex justify-center">
         <div className='container grid grid-cols-2 text-white'>
           <div className="flex flex-col gap-4 items-center justify-center py-4">
@@ -24,11 +24,11 @@ function Home() {
             </div>
           </div>
 
-          <div className="flex justify-center mt-6">
+          <div className="flex justify-center">
             <img
-              src={fotoSite}
+              src={fotoHome}
               alt="Imagem Página Home"
-              className='w-66 h-66  rounded-full object-cover shadow-[0_0_18px_rgba(0,255,127,0.4)]'
+              className='w-2/3'
             />
           </div>
         </div>

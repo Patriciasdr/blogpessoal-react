@@ -59,7 +59,7 @@ function DeletarPostagem() {
         } catch (error: any) {
             if (error.toString().includes('401')) {
                 handleLogout()
-            }else {
+            } else {
                 alert('Erro ao deletar a postagem.')
             }
         }
@@ -71,43 +71,65 @@ function DeletarPostagem() {
     function retornar() {
         navigate("/postagens")
     }
-    
-    return (
-        <div className='container w-1/3 mx-auto'>
-            <h1 className='text-4xl text-center my-4'>Deletar Postagem</h1>
 
-            <p className='text-center font-semibold mb-4'>
+    return (
+        <div className="container w-1/3 mx-auto">
+
+            <h1 className="text-4xl text-center my-6 font-semibold text-teal-400">
+                Deletar Postagem
+            </h1>
+
+            <p className="text-center text-sm mb-6 text-slate-400">
                 Você tem certeza de que deseja apagar a postagem a seguir?
             </p>
 
-            <div className='border flex flex-col rounded-2xl overflow-hidden justify-between'>
-                <header 
-                    className='py-2 px-6 bg-indigo-600 text-white font-bold text-2xl'>
-                    Postagem
-                </header>
-                <div className="p-4">
-                    <p className='text-xl h-full'>{postagem.titulo}</p>
-                    <p>{postagem.texto}</p>
+            <div
+                className="
+                    border border-slate-700
+                    bg-slate-900
+                    flex flex-col rounded-xl overflow-hidden
+                    shadow-md
+                "
+            >
+                {/* CONTEÚDO */}
+                <div className="p-6 space-y-2">
+                    <p className="text-lg font-semibold text-teal-400">
+                        {postagem.titulo}
+                    </p>
+
+                    <p className="text-sm text-slate-300">
+                        {postagem.texto}
+                    </p>
                 </div>
-                <div className="flex">
-                    <button 
-                        className='text-slate-100 bg-red-400 hover:bg-red-600 w-full py-2'
-                        onClick={retornar}>
+
+                {/* AÇÕES */}
+                <div className="flex border-t border-slate-800">
+                    <button
+                        className="
+                            w-full py-3
+                            text-sm font-medium text-slate-300
+                            hover:bg-slate-800
+                            transition-colors
+                        "
+                        onClick={retornar}
+                    >
                         Não
                     </button>
-                    <button 
-                        className='w-full text-slate-100 bg-indigo-400 
-                        hover:bg-indigo-600 flex items-center justify-center'
-                        onClick={deletarPostagem}>
 
-                        { isLoading ? 
-                            <ClipLoader 
-                                color="#ffffff" 
-                                size={24}
-                            /> : 
-                            <span>Sim</span>
+                    <button
+                        className="
+                            w-full py-3
+                            text-sm font-medium text-red-400
+                            hover:bg-slate-800
+                            transition-colors
+                            flex items-center justify-center
+                        "
+                        onClick={deletarPostagem}
+                    >
+                        {isLoading
+                            ? <ClipLoader color="#f87171" size={22} />
+                            : <span>Sim</span>
                         }
-                        
                     </button>
                 </div>
             </div>

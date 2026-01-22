@@ -1,32 +1,68 @@
 import { Link } from 'react-router-dom'
 import type Tema from '../../../models/Tema'
 
-interface CardTemaProps{
+interface CardTemaProps {
     tema: Tema
 }
 
 function CardTema({ tema }: CardTemaProps) {
     return (
-        <div className='border flex flex-col rounded-2xl overflow-hidden justify-between'>
-            <header className='py-2 px-6 bg-emerald-950 text-white font-bold text-2xl'>
-                Tema
-            </header>
-            <p className='p-8 text-3xl bg-white h-full'>{tema.descricao}</p>
-            
-            <div className="flex">
-                <Link to={`/editartema/${tema.id}`} 
-                    className='w-full text-slate-100 bg-red-900 hover:bg-red-950
-                        flex items-center justify-center py-2'>
-                    <button>Editar</button>
-                </Link>
+        <div
+            className="
+                border border-slate-700
+                bg-slate-900
+                flex flex-col rounded-xl overflow-hidden justify-between
+                shadow-md
+                transition-transform
+                hover:scale-[1.01]
+                min-h-[220px]
+            "
+        >
+            {/* CONTEÚDO */}
+            <div className="
+                flex flex-1 flex-col items-center justify-center
+                px-6 py-10 gap-2
+            ">
+                <span className="text-xs uppercase tracking-widest text-slate-400">
+                    Tema
+                </span>
 
-                <Link to={`/deletartema/${tema.id}`} 
-                    className='text-slate-100 bg-emerald-900 hover:bg-emerald-950 w-full 
-                    flex items-center justify-center'>
-                    <button>Deletar</button>
-                </Link>
+                <p
+                    className="
+                        text-2xl font-semibold text-teal-400
+                        text-center leading-snug
+                    "
+                >
+                    {tema.descricao}
+                </p>
             </div>
 
+            {/* AÇÕES */}
+            <div className="flex border-t border-slate-800">
+                <Link
+                    to={`/editartema/${tema.id}`}
+                    className="
+                        w-full py-3 text-center
+                        text-sm font-medium text-teal-400
+                        hover:bg-slate-800
+                        transition-colors
+                    "
+                >
+                    Editar
+                </Link>
+
+                <Link
+                    to={`/deletartema/${tema.id}`}
+                    className="
+                        w-full py-3 text-center
+                        text-sm font-medium text-red-400
+                        hover:bg-slate-800
+                        transition-colors
+                    "
+                >
+                    Deletar
+                </Link>
+            </div>
         </div>
     )
 }
